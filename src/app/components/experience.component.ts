@@ -2,7 +2,6 @@ import {
   ChangeDetectionStrategy,
   Component,
   Input,
-  signal,
 } from '@angular/core';
 import { ExperienceEntry } from '../resume.data';
 
@@ -17,10 +16,31 @@ import { ExperienceEntry } from '../resume.data';
     >
       <section class="break-inside-avoid">
         <h2 class="mb-3 pb-2 border-b border-gray-300 dark:border-gray-600 text-xl font-black tracking-widest text-gray-800 dark:text-gray-100 print:font-normal">
-          EXPERIENCE
+          {{ heading.toUpperCase() }}
         </h2>
-        @for (entry of entries; track entry.company; let i = $index) {
-          <section class="mb-2 break-inside-avoid pb-2">
+        <div class="timeline">
+          @for (entry of entries; track entry.company) {
+            <details open>
+              <summary>
+                <span class="dates"><span class="period">{{ entry.period }}</span> <small>{{ entry.duration }}</small></span>
+                <span class="position"><strong>{{ entry.company }}</strong> <span class="job-title">{{ entry.title }}</span></span>
+                <span class="toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="job-description">
+                <ul>
+                  @for (bullet of entry.bullets; track bullet) {
+                    <li>{{ bullet }}</li>
+                  }
+                </ul>
+                <p>{{ entry.stack }}</p>
+              </div>
+            </details>
+          }
+        </div>
+
+        <!-- Keep all entries in the compact print and PDF layout. -->
+        @for (entry of entries; track entry.company) {
+          <section class="job-print mb-2 break-inside-avoid pb-2">
             <header>
               <h3 class="font-semibold text-gray-800 dark:text-gray-100 text-md leading-snugish">
                 {{ entry.title }}
@@ -30,27 +50,9 @@ import { ExperienceEntry } from '../resume.data';
                 <span class="font-medium text-gray-700 dark:text-gray-300">{{ entry.company }}</span>
               </p>
               <p class="text-xs text-gray-400 dark:text-gray-500 mt-0.5">{{ entry.stack }}</p>
-
-              <!-- Toggle button -->
-              <button
-                class="exp-toggle-btn print:hidden"
-                (click)="toggle(i)"
-                [attr.aria-expanded]="expanded()[i]"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="exp-toggle-icon h-3.5 w-3.5"
-                  [class.open]="expanded()[i]"
-                  fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                >
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
-                </svg>
-                {{ expanded()[i] ? 'Hide details' : 'Show details' }}
-              </button>
             </header>
 
-            <!-- Collapsible bullets -->
-            <div class="exp-details print:!max-h-[none] print:!opacity-100" [class.expanded]="expanded()[i]">
+            <div class="exp-details print:!max-h-[none] print:!opacity-100">
               <ul class="pl-3 mt-2 font-normal text-gray-700 dark:text-gray-300 text-md leading-snugish">
                 @for (bullet of entry.bullets; track bullet) {
                   <li>
@@ -67,21 +69,6 @@ import { ExperienceEntry } from '../resume.data';
   `,
 })
 export class ExperienceComponent {
-  @Input() set entries(val: ExperienceEntry[]) {
-    this._entries = val;
-    // First entry expanded by default
-    this.expanded.set(val.map((_, i) => i === 0));
-  }
-  get entries(): ExperienceEntry[] { return this._entries; }
-
-  private _entries: ExperienceEntry[] = [];
-  expanded = signal<boolean[]>([]);
-
-  toggle(index: number): void {
-    this.expanded.update(arr => {
-      const next = [...arr];
-      next[index] = !next[index];
-      return next;
-    });
-  }
+  @Input() heading = 'EXPERIENCE';
+  @Input() entries: ExperienceEntry[] = [];
 }

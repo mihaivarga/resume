@@ -12,7 +12,7 @@ import { SkillGroup } from '../resume.data';
     >
       <section class="break-inside-avoid">
         <h2 class="mb-3 pb-2 border-b border-gray-300 dark:border-gray-600 text-lg font-bold tracking-widest text-gray-700 dark:text-gray-200 print:font-normal">
-          SKILLS
+          {{ heading.toUpperCase() }}
         </h2>
         @for (group of groups; track group.category) {
           <section class="mb-2 break-inside-avoid">
@@ -22,7 +22,7 @@ import { SkillGroup } from '../resume.data';
             <ul class="flex flex-wrap -mb-1 font-bold leading-relaxed text-md -mr-1.6">
               @for (skill of group.skills; track skill) {
                 <li
-                  [class]="'skill-item ' + getCategoryClass(group.category) + ' p-1.5 mb-1 leading-relaxed text-white bg-gray-800 dark:bg-gray-600 mr-1.6 print:bg-white print:border-inset'"
+                  [class]="'skill-item ' + getCategoryClass(group.originalCategory ?? group.category) + ' p-1.5 mb-1 leading-relaxed text-white bg-gray-800 dark:bg-gray-600 mr-1.6 print:bg-white print:border-inset'"
                 >
                   {{ skill }}
                 </li>
@@ -35,6 +35,7 @@ import { SkillGroup } from '../resume.data';
   `,
 })
 export class SkillsComponent {
+  @Input() heading = 'SKILLS';
   @Input() groups: SkillGroup[] = [];
 
   getCategoryClass(category: string): string {

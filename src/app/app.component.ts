@@ -7,6 +7,7 @@ import {
   afterNextRender,
   inject,
   signal,
+  computed,
   viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -14,22 +15,13 @@ import { fromEvent } from 'rxjs';
 import { ViewportScroller } from '@angular/common';
 import { inject as injectAnalytics } from '@vercel/analytics';
 import { injectSpeedInsights } from '@vercel/speed-insights';
-import { WeatherData, WeatherService } from './services/weather.service';
-import { BackgroundService } from './services/background.service';
 import { HeroComponent } from './components/hero.component';
 import { SummaryComponent } from './components/summary.component';
 import { SkillsComponent } from './components/skills.component';
 import { ExperienceComponent } from './components/experience.component';
 import { EducationComponent } from './components/education.component';
 import { ContactComponent } from './components/contact.component';
-import {
-  PROFILE,
-  SUMMARY,
-  SKILL_GROUPS,
-  EXPERIENCE,
-  EDUCATION,
-  CONTACT,
-} from './resume.data';
+import { Language, languages, localizedResume } from './localization';
 import { PdfService } from './services/pdf.service';
 
 @Component({
@@ -48,26 +40,29 @@ import { PdfService } from './services/pdf.service';
   styleUrl: './app.component.scss',
 })
 export class AppComponent implements OnInit {
-  readonly profile = PROFILE;
-  readonly summary = SUMMARY;
-  readonly skillGroups = SKILL_GROUPS;
-  readonly experience = EXPERIENCE;
-  readonly education = EDUCATION;
-  readonly contact = CONTACT;
+  readonly languages = languages;
+  readonly language = signal<Language>('en');
+  readonly resume = computed(() => localizedResume(this.language()));
+  get labels() { return this.resume().labels; }
+  get profile() { return this.resume().profile; }
+  get summary() { return this.resume().summary; }
+  get titleParts() { return this.resume().titleParts; }
+  get competencies() { return this.resume().competencies; }
+  get skillGroups() { return this.resume().skillGroups; }
+  get experience() { return this.resume().experience; }
+  get education() { return this.resume().education; }
+  get contact() { return this.resume().contact; }
+  get navLinks() { return this.resume().navLinks; }
 
-  readonly navLinks = [
-    { label: 'Home',       anchor: 'home-part'       },
-    { label: 'Summary',    anchor: 'summary-part'    },
-    { label: 'Skills',     anchor: 'skills-part'     },
-    { label: 'Experience', anchor: 'experience-part' },
-    { label: 'Education',  anchor: 'education-part'  },
-    { label: 'Contact',    anchor: 'contact-part'    },
-  ];
+  changeLanguage(value: Language): void {
+    if (!languages.includes(value)) return;
+    this.language.set(value);
+    document.documentElement.lang = value;
+    localStorage.setItem('language', value);
+  }
 
   readonly resumePage = viewChild.required<ElementRef<HTMLElement>>('resumePage');
 
-  weather      = signal<WeatherData | null>(null);
-  backgroundUrl = signal<string | undefined>(undefined);
   isDark       = signal(false);
   isMenuOpen   = signal(false);
   activeSection = signal<string>('home-part');
@@ -75,8 +70,6 @@ export class AppComponent implements OnInit {
   navScrolled  = signal<boolean>(false);
   pdfBusy      = signal(false);
 
-  private readonly weatherService = inject(WeatherService);
-  private readonly backgroundService = inject(BackgroundService);
   private readonly pdfService     = inject(PdfService);
   private readonly scroller       = inject(ViewportScroller);
   private readonly destroyRef     = inject(DestroyRef);
@@ -84,29 +77,22 @@ export class AppComponent implements OnInit {
   constructor() {
     afterNextRender(() => {
       this.initRevealObserver();
-      this.initScrollSpy();
+      this.updateActiveSection();
     });
   }
 
-  async ngOnInit(): Promise<void> {
+  ngOnInit(): void {
     injectAnalytics();
     injectSpeedInsights();
+    const saved = localStorage.getItem('language');
+    this.changeLanguage(languages.find(code => code === saved) ?? 'en');
     this.initDarkMode();
     this.initScrollListener();
-
-    const data = await this.weatherService.getWeather();
-    this.weather.set(data);
-    if (data) {
-      const [c1, c2, c3] = data.colors;
-      document.body.style.setProperty('--wc1', c1);
-      document.body.style.setProperty('--wc2', c2);
-      document.body.style.setProperty('--wc3', c3);
-      this.backgroundUrl.set(this.backgroundService.getBackgroundUrl(data));
-    }
   }
 
   toggleDarkMode(): void {
     this.setDark(!this.isDark());
+    localStorage.setItem('theme', this.isDark() ? 'dark' : 'light');
   }
 
   toggleMenu(): void {
@@ -132,6 +118,12 @@ export class AppComponent implements OnInit {
 
   goTo(section: string): void {
     this.isMenuOpen.set(false);
+    if (section === 'home-part') {
+      this.scroller.scrollToPosition([0, 0]);
+      this.activeSection.set('home-part');
+      return;
+    }
+    this.scroller.setOffset([0, document.querySelector('app-root > header')?.clientHeight ?? 0]);
     this.scroller.scrollToAnchor(section);
   }
 
@@ -145,6 +137,7 @@ export class AppComponent implements OnInit {
         const docHeight  = document.documentElement.scrollHeight - window.innerHeight;
         this.scrollProgress.set(docHeight > 0 ? (scrollTop / docHeight) * 100 : 0);
         this.navScrolled.set(scrollTop > 50);
+        this.updateActiveSection();
       });
   }
 
@@ -156,25 +149,23 @@ export class AppComponent implements OnInit {
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   }
 
-  private initScrollSpy(): void {
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(e => { if (e.isIntersecting) this.activeSection.set(e.target.id); });
-      },
-      { rootMargin: '-25% 0px -65% 0px', threshold: 0 },
-    );
-    this.navLinks.forEach(({ anchor }) => {
-      const el = document.getElementById(anchor);
-      if (el) observer.observe(el);
-    });
+  private updateActiveSection(): void {
+    const marker = Math.max(100, window.innerHeight * 0.25);
+    let active = 'home-part';
+    let nearest = -Infinity;
+    for (const { anchor } of this.navLinks) {
+      const top = document.getElementById(anchor)?.getBoundingClientRect().top;
+      if (top !== undefined && top <= marker && top > nearest) {
+        nearest = top;
+        active = anchor;
+      }
+    }
+    const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    this.activeSection.set(atEnd ? 'contact-part' : active);
   }
 
   private initDarkMode(): void {
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    this.setDark(mq.matches);
-    fromEvent<MediaQueryListEvent>(mq, 'change')
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(e => this.setDark(e.matches));
+    this.setDark(localStorage.getItem('theme') === 'dark');
   }
 
   private setDark(dark: boolean): void {

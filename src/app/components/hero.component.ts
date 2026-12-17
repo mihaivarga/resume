@@ -6,7 +6,6 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <header
-      id="home-part"
       class="flex justify-between items-center mb-2 w-full pb-4"
     >
       <section class="block animate-fade-in">

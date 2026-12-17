@@ -1,13 +1,3 @@
-@if (backgroundUrl()) {
-  <div class="weather-bg" aria-hidden="true">
-    <img [src]="backgroundUrl()" alt="" class="weather-bg-img" />
-    <div class="weather-scrim"></div>
-    <div class="weather-blob weather-blob-1"></div>
-    <div class="weather-blob weather-blob-2"></div>
-    <div class="weather-blob weather-blob-3"></div>
-  </div>
-}
-
 <!-- ── Scroll progress bar ───────────────────────────────── -->
 <div
   class="progress-bar print:hidden"
@@ -38,46 +28,33 @@
       <a
         href="#"
         (click)="goTo('home-part'); $event.preventDefault()"
-        class="font-bold text-gray-800 dark:text-gray-100 transition-all duration-300"
+        aria-label="Mihai Simion Varga" class="brand font-bold text-gray-800 dark:text-gray-100 transition-all duration-300"
         [class.text-2xl]="!navScrolled()"
         [class.text-lg]="navScrolled()"
-      >Mihai Simion Varga</a>
+      >{{ profile.name }}</a>
 
       <div class="flex items-center space-x-2">
-        <!-- Print -->
+        <select class="language" [attr.aria-label]="labels.language" [disabled]="pdfBusy()"
+                (change)="changeLanguage($any($event.target).value)">
+          @for (code of languages; track code) {
+            <option [value]="code" [selected]="language() === code">{{ code.toUpperCase() }}</option>
+          }
+        </select>
+        <div class="utilities">
         <button
           (click)="printPage()"
           class="btn-download p-1.5 rounded-lg text-white font-semibold text-xs"
-          title="Print CV"
+          [title]="labels.print"
         >
           <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2-2z" />
           </svg>
         </button>
-        <!-- Download CV -->
-        <button
-          id="download-pdf"
-          (click)="downloadCV()"
-          [disabled]="pdfBusy()"
-          class="btn-download p-1.5 rounded-lg text-white font-semibold text-xs disabled:opacity-60 disabled:cursor-wait"
-          [title]="pdfBusy() ? 'Generating PDF…' : 'Download CV as PDF'"
-        >
-          @if (pdfBusy()) {
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24">
-              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" />
-              <path class="opacity-90" fill="currentColor" d="M12 2a10 10 0 0110 10h-3a7 7 0 00-7-7V2z" />
-            </svg>
-          } @else {
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-            </svg>
-          }
-        </button>
         <!-- Dark mode toggle -->
         <button
           (click)="toggleDarkMode()"
           class="p-1.5 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-          [title]="isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
+          [title]="isDark() ? labels.light : labels.dark"
         >
           @if (isDark()) {
             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -89,11 +66,12 @@
             </svg>
           }
         </button>
+      </div>
         <!-- Hamburger: mobile only -->
         <button
           class="md:hidden p-1.5 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
           (click)="toggleMenu()"
-          [title]="isMenuOpen() ? 'Close menu' : 'Open menu'"
+          [title]="isMenuOpen() ? labels.close : labels.open"
         >
           @if (isMenuOpen()) {
             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -109,23 +87,17 @@
     </div>
 
     <!-- Desktop nav links -->
-    <div class="hidden md:flex md:flex-row md:items-center md:space-x-4 md:mt-2">
+    <div class="hidden md:flex md:flex-row md:items-center md:mt-2">
       @for (link of navLinks; track link.anchor) {
         <a
           href="#"
           (click)="goTo(link.anchor); $event.preventDefault()"
           class="nav-link text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors pb-0.5"
           [class.active]="activeSection() === link.anchor"
+          [attr.aria-current]="activeSection() === link.anchor ? 'location' : null"
         >{{ link.label }}</a>
       }
-      @if (weather()) {
-        <span
-          class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-600 ml-auto"
-          [title]="weather()!.label"
-        >
-          {{ weather()!.city }}, {{ weather()!.country }} · {{ weather()!.emoji }} {{ weather()!.temperature }}°C
-        </span>
-      }
+
     </div>
 
   </nav>
@@ -133,16 +105,16 @@
 
 <!-- ── Mobile slide-in drawer ────────────────────────────── -->
 <aside
-  class="mobile-drawer fixed top-0 right-0 h-full w-72 bg-white dark:bg-gray-900 shadow-2xl z-50 flex flex-col pt-6 px-6 print:hidden"
+  [attr.inert]="isMenuOpen() ? null : ''" class="mobile-drawer fixed top-0 right-0 h-full w-72 bg-white dark:bg-gray-900 shadow-2xl z-50 flex flex-col pt-6 px-6 print:hidden"
   [class.drawer-open]="isMenuOpen()"
-  aria-label="Navigation menu"
+  [attr.aria-label]="labels.menu"
 >
   <div class="flex justify-between items-center mb-8">
-    <span class="text-lg font-bold text-gray-800 dark:text-gray-100">Menu</span>
+    <span class="text-lg font-bold text-gray-800 dark:text-gray-100">{{ labels.menu }}</span>
     <button
       class="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
       (click)="toggleMenu()"
-      title="Close menu"
+      [title]="labels.close"
     >
       <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -159,15 +131,11 @@
       >{{ link.label }}</a>
     }
   </nav>
-  @if (weather()) {
-    <div class="mt-auto mb-8">
-      <span
-        class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-600"
-      >
-        {{ weather()!.city }}, {{ weather()!.country }} · {{ weather()!.emoji }} {{ weather()!.temperature }}°C
-      </span>
-    </div>
-  }
+
+  <div class="flex gap-6 mt-6 px-4">
+    <button (click)="toggleDarkMode()">{{ isDark() ? labels.light : labels.dark }}</button>
+    <button (click)="printPage()">{{ labels.print }}</button>
+  </div>
 </aside>
 
 <!-- ── Main content ───────────────────────────────────────── -->
@@ -175,6 +143,7 @@
   <section #resumePage class="p-3 my-auto mx-auto max-w-3xl bg-gray-100 dark:bg-gray-800 rounded-2xl border-2 border-gray-700 dark:border-gray-600 sm:p-9 md:p-16 lg:mt-6 print:border-0 page print:max-w-letter print:max-h-letter print:mx-0 print:my-0 xsm:p-8 print:bg-white md:max-w-letter">
 
     <!-- Hero -->
+    <div id="home-part">
     <app-hero
       [name]="profile.name"
       [title]="profile.title"
@@ -182,32 +151,74 @@
       [photo]="profile.photo"
     />
 
+      <div class="intro">
+        <figure>
+          <img src="assets/graphite.png" [alt]="profile.name" fetchpriority="high">
+        </figure>
+        <div>
+          <h1>{{ titleParts[0] }} <br><span>{{ titleParts[1] }}</span><small>{{ titleParts[2] }}</small></h1>
+          <div class="actions">
+        <!-- Download CV -->
+        <button
+          id="download-pdf"
+          (click)="downloadCV()"
+          [disabled]="pdfBusy()"
+          class="btn-download p-1.5 rounded-lg text-white font-semibold text-xs disabled:opacity-60 disabled:cursor-wait"
+          [title]="pdfBusy() ? labels.generating : labels.download"
+        >
+          @if (pdfBusy()) {
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" />
+              <path class="opacity-90" fill="currentColor" d="M12 2a10 10 0 0110 10h-3a7 7 0 00-7-7V2z" />
+            </svg>
+          } @else {
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+          }
+          {{ pdfBusy() ? labels.generating : labels.download }}
+        </button>
+            <a href="#contact-part" (click)="goTo('contact-part'); $event.preventDefault()">{{ labels.contact }} <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
     <section class="col-gap-8 print:col-count-2 print:h-letter-col-full col-fill-balance md:col-count-2">
-      <section class="flex-col">
+      <section class="resume-sections flex-col">
 
         <div class="reveal">
-          <app-summary
+          <app-summary [heading]="labels.summary"
             [body]="summary.body"
-            [body2]="summary.body2"
+            [approach]="resume().approach" [leadership]="resume().leadership"
+            [core]="labels.core" [primary]="labels.primary"
             [coreCompetencies]="summary.coreCompetencies"
             [primaryStack]="summary.primaryStack"
           />
         </div>
 
+        <section class="expertise">
+          <h2>{{ labels.core }}:</h2>
+          <ul>
+            @for (competency of competencies; track competency) {
+              <li>{{ competency }}</li>
+            }
+          </ul>
+        </section>
+
         <div class="reveal reveal-delay-1">
-          <app-skills [groups]="skillGroups" />
+          <app-skills [heading]="labels.skills" [groups]="skillGroups" />
         </div>
 
         <div class="reveal reveal-delay-2">
-          <app-experience [entries]="experience" />
+          <app-experience [heading]="labels.experience" [entries]="experience" />
         </div>
 
         <div class="reveal reveal-delay-1">
-          <app-education [entries]="education" />
+          <app-education [heading]="labels.education" [entries]="education" />
         </div>
 
         <div class="reveal reveal-delay-2">
-          <app-contact [entries]="contact" />
+          <app-contact [heading]="labels.contact" [location]="profile.location" [entries]="contact" />
         </div>
 
       </section>

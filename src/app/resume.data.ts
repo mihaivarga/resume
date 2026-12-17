@@ -16,6 +16,7 @@ export interface EducationEntry {
 
 export interface SkillGroup {
   category: string;
+  originalCategory?: string;
   skills: string[];
 }
 
@@ -194,13 +195,6 @@ export const EDUCATION: EducationEntry[] = [
 ];
 
 export const CONTACT: ContactEntry[] = [
-  {
-    icon: 'fa fa-globe',
-    label: 'Portfolio',
-    display: 'mihaivarga.com',
-    href: 'https://mihaivarga.com',
-    isFA: true,
-  },
   {
     icon: 'fab fa-linkedin',
     label: 'LinkedIn',
