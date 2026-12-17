@@ -585,3 +585,31 @@ body {
   app-root > header .utilities button { padding:3px }
   app-root > header .language { font-size:12px;padding:6px 1px }
 }
+
+@media screen {
+  html:not(.pdf-capture) #contact-part {
+    section, ul, li { margin:0;padding:0 }
+    ul {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:24px 4vw;
+      list-style:none;
+    }
+    li, a { color:var(--copy);font-size:clamp(16px,1.35vw,21px);line-height:1.45 }
+    a, .contact-location {
+      display:grid;
+      grid-template-columns:1.4em minmax(0,1fr);
+      column-gap:.65em;
+      align-items:center;
+      overflow-wrap:anywhere;
+    }
+    i { color:var(--accent);margin:0;text-align:center;font-size:1.1em }
+    a i { grid-row:1 / 3;align-self:start;margin-top:.16em }
+    a span { color:var(--accent);font-size:inherit;font-weight:700;margin:0 }
+    a:hover, a:focus-visible { text-decoration:underline;text-underline-offset:4px }
+    .contact-location { grid-column:1 / -1;border-top:1px solid var(--line);padding-top:1em }
+  }
+  @media(max-width:700px) {
+    html:not(.pdf-capture) #contact-part ul { grid-template-columns:1fr;gap:18px }
+  }
+}
