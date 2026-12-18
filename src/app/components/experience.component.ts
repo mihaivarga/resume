@@ -20,7 +20,7 @@ import { ExperienceEntry } from '../resume.data';
         </h2>
         <div class="timeline">
           @for (entry of entries; track entry.company) {
-            <details open>
+            <details>
               <summary>
                 <span class="dates"><span class="period">{{ entry.period }}</span> <small>{{ entry.duration }}</small></span>
                 <span class="position"><strong>{{ entry.company }}</strong> <span class="job-title">{{ entry.title }}</span></span>

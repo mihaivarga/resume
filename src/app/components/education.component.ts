@@ -16,7 +16,7 @@ import { EducationEntry } from '../resume.data';
         </h2>
         <div class="timeline">
           @for (entry of entries; track entry.institution) {
-            <details open>
+            <details>
               <summary>
                 <span class="dates"><span class="period">{{ entry.period }}</span></span>
                 <span class="position"><strong>{{ entry.institution }}</strong> <span class="job-title">{{ entry.degree }}</span></span>
