@@ -156,7 +156,8 @@
           <img src="assets/graphite.png" [alt]="profile.name" fetchpriority="high">
         </figure>
         <div>
-          <h1>{{ titleParts[0] }} <br><span>{{ titleParts[1] }}</span><small>{{ titleParts[2] }}</small></h1>
+          <p class="intro-name">{{ profile.name }}</p>
+          <h1>{{ titleParts[0] }} {{ titleParts[1] }}<small>{{ titleParts[2] }}</small></h1>
           <div class="actions">
         <!-- Download CV -->
         <button

@@ -13,7 +13,7 @@ export function localizedResume(language: Language) {
     return {
       labels, navLinks, profile: PROFILE, summary: SUMMARY,
       approach: SUMMARY.body2.slice(0, split).trimEnd(), leadership: SUMMARY.body2.slice(split),
-      titleParts: PROFILE.title.split(/ (Developer)/),
+      titleParts: PROFILE.title.split(/ (Developer) — /),
       competencies: SUMMARY.coreCompetencies.split(' · '),
       skillGroups: SKILL_GROUPS, experience: EXPERIENCE, education: EDUCATION, contact: CONTACT,
     };
@@ -41,7 +41,7 @@ export function localizedResume(language: Language) {
       ...PROFILE, title: lead + ' — ' + t.contractor,
       location: PROFILE.location.replace('Remote', t.remote).replace('Romania', t.country),
     },
-    titleParts: [t.first, t.second, ' — ' + t.contractor],
+    titleParts: [t.first, t.second, t.contractor],
     summary: { ...SUMMARY, body: t.body, coreCompetencies: t.competencies },
     approach: t.approach, leadership: t.leadership,
     competencies: t.competencies.split(' · '),
