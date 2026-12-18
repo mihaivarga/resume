@@ -426,6 +426,20 @@
     --menu-text: #42556c;
     --tool-bg: #f7f9fc;
     --unit: 38px;
+    --nav-height: 45px;
+    --nav-inset: 4px;
+  }
+  app-root > header nav .brand svg {
+    display: block;
+    color: var(--menu-ink);
+    width: var(--nav-height);
+    height: var(--nav-height);
+  }
+  @media (max-width: 767px) {
+    app-root > header nav .brand svg {
+      width: var(--unit);
+      height: var(--unit);
+    }
   }
   html.dark body {
     --soft: #183632;
@@ -485,7 +499,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      height: 35px;
+      height: calc(var(--nav-height) - 2 * var(--nav-inset) - 2px);
       border-radius: 11px;
       color: var(--menu-text);
       font-weight: 500;
@@ -506,7 +520,7 @@
   html:not(.pdf-capture) app-root>header nav>div:last-child,html:not(.pdf-capture) aside nav {
     background: var(--tool-bg);
     border: 1px solid var(--line);
-    padding: 4px;
+    padding: var(--nav-inset);
     border-radius: 16px;
     box-shadow: inset 0 1px 3px #162b4506;
   }
