@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, signal } from '@angular/core';
 import { ContactEntry } from '../resume.data';
 
 @Component({
@@ -22,6 +22,10 @@ import { ContactEntry } from '../resume.data';
                   </span>
                   {{ item.display }}
                 </a>
+                @if (item.href.startsWith('mailto:')) {
+                  <button type="button" class="plus-control copy-mail" aria-live="polite"
+                          (click)="copyEmail(item.display)">{{ success() ? copied : copy }}</button>
+                }
               </li>
             }
             <li class="contact-location mt-1 text-gray-500 dark:text-gray-400">
@@ -35,6 +39,22 @@ import { ContactEntry } from '../resume.data';
   `,
 })
 export class ContactComponent {
+  @Input() copy = '';
+  @Input() copied = '';
+  readonly success = signal(false);
+  private timer?: number;
+
+  async copyEmail(address: string): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(address);
+      this.success.set(true);
+      window.clearTimeout(this.timer);
+      this.timer = window.setTimeout(() => this.success.set(false), 2200);
+    } catch {
+      window.prompt(this.copy, address);
+    }
+  }
+
   @Input() heading = 'CONTACT';
   @Input() location = '';
   @Input() entries: ContactEntry[] = [];

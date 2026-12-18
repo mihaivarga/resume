@@ -18,9 +18,11 @@ import { ExperienceEntry } from '../resume.data';
         <h2 class="mb-3 pb-2 border-b border-gray-300 dark:border-gray-600 text-xl font-black tracking-widest text-gray-800 dark:text-gray-100 print:font-normal">
           {{ heading.toUpperCase() }}
         </h2>
-        <div class="timeline">
+        <button type="button" class="plus-control expand-all" [attr.aria-expanded]="allOpen"
+                (click)="toggleAll(timeline)">{{ allOpen ? collapse : expand }}</button>
+        <div class="timeline" #timeline>
           @for (entry of entries; track entry.company) {
-            <details>
+            <details (toggle)="syncState(timeline)">
               <summary>
                 <span class="dates"><span class="period">{{ entry.period }}</span> <small>{{ entry.duration }}</small></span>
                 <span class="position"><strong>{{ entry.company }}</strong> <span class="job-title">{{ entry.title }}</span></span>
@@ -69,6 +71,20 @@ import { ExperienceEntry } from '../resume.data';
   `,
 })
 export class ExperienceComponent {
+  @Input() expand = '';
+  @Input() collapse = '';
+  allOpen = false;
+
+  toggleAll(timeline: HTMLElement): void {
+    const open = !this.allOpen;
+    timeline.querySelectorAll('details').forEach(row => row.open = open);
+    this.allOpen = open;
+  }
+
+  syncState(timeline: HTMLElement): void {
+    this.allOpen = !timeline.querySelector('details:not([open])');
+  }
+
   @Input() heading = 'EXPERIENCE';
   @Input() entries: ExperienceEntry[] = [];
 }

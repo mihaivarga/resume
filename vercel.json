@@ -1,0 +1,7 @@
+{
+  "buildCommand": "npm run build && node scripts/language-pages.cjs",
+  "outputDirectory": "dist/resume/browser",
+  "rewrites": [
+    { "source": "/:lang(en|ro|de|fr|it|es)", "destination": "/:lang.html" }
+  ]
+}

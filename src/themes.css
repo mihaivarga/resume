@@ -1,0 +1,604 @@
+@media screen {
+  html:not(.dark):not(.pdf-capture) body {
+    --canvas: #fff;
+    --paper: #fff;
+    --ink: #0d1726;
+    --copy: #324155;
+    --line: #dce2eb;
+    --accent: #173654;
+    --accent-light: #567595;
+    font-family: Inter,Arial,sans-serif;
+    app-root>header {
+      background: #ffffffef;
+      color: var(--ink);
+    }
+    app-root>header nav,.page {
+      max-width: 1280px;
+    }
+    app-root>header nav {
+      height: 72px;
+    }
+    app-root>header :is(.brand,.nav-link) {
+      font: 500 clamp(12px,1.18vw,16px) Inter,Arial,sans-serif;
+      letter-spacing: -.02em;
+    }
+    app-root>header .brand {
+      font-family: "Inter Tight",Arial,sans-serif;
+      font-weight: 700;
+    }
+    .nav-link::after,.progress-bar {
+      background: #567595;
+    }
+    .language {
+      font: 600 13px Inter,sans-serif;
+      border-radius: 8px;
+    }
+    main {
+      padding-top: 72px;
+      background: linear-gradient(112deg,#fff 15%,#f4f8fc 62%,#e6f0fa) top/100% min(65vw,910px) no-repeat;
+    }
+    .intro {
+      grid-template-columns: 55% 40%;
+      padding: clamp(36px,4vw,60px) 0;
+    }
+    .intro figure {
+      grid-column: 2;
+      grid-row: 1;
+      overflow: hidden;
+      background: var(--accent);
+      border-radius: 26px;
+      box-shadow: 0 15px 40px #17365412;
+    }
+    .intro img {
+      aspect-ratio: 1/1.09;
+      object-position: 50% 24%;
+    }
+    .intro-name {
+      font: 800 min(7.83vw,109px)/.94 "Inter Tight",Arial,sans-serif;
+      color: var(--accent);
+      margin-left: -.04em;
+      font-size: min(5.3vw,74px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -.05em;
+    }
+    .intro h1 {
+      font: 600 min(2.65vw,37px)/1.2 "Inter Tight",Arial,sans-serif;
+      letter-spacing: -.025em;
+      margin: clamp(18px,2.4vw,36px) 0 0;
+      font-weight: 500;
+      font-size: min(3vw,42px);
+      margin-top: 16px;
+    }
+    .intro h1 small {
+      font: 500 clamp(16px,1.55vw,22px)/1.35 Inter,Arial,sans-serif;
+      color: #5b6678;
+      font-weight: 400;
+      margin-top: 12px;
+    }
+    .actions {
+      gap: 12px;
+    }
+    .actions :is(#download-pdf,a) {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 22px;
+      height: 50px;
+      font: 600 15px Inter,Arial,sans-serif;
+      border: none;
+      border-radius: 12px;
+      transition: box-shadow .2s,transform .2s;
+    }
+    #download-pdf {
+      background: var(--accent);
+      color: white;
+    }
+    .actions a {
+      color: var(--accent);
+      border: 1px solid #bdcede;
+      background: #ffffffa8;
+    }
+    .actions a span,.timeline .toggle {
+      color: #173654;
+    }
+    :is(.expertise,.resume-sections [id$="-part"]) {
+      border-radius: 16px;
+      border: 1px solid #e3e7ee;
+      box-shadow: none;
+    }
+    #summary-part {
+      background: #f3f5f8;
+      border-color: transparent;
+    }
+    .page :is(.expertise h2,.reveal h2),.timeline strong {
+      font-family: "Inter Tight",Arial,sans-serif;
+      font-weight: 700;
+    }
+    .timeline details:after,.expertise li:before {
+      background: #567595;
+    }
+    @media (max-width:950px) {
+      .actions :is(#download-pdf,a) {
+        padding: 0 14px;
+        font-size: 14px;
+        height: 44px;
+      }
+    }
+    @media (max-width:767px) {
+      .intro {
+        gap: 26px;
+        grid-template-columns: 100%;
+        padding: 32px 0;
+      }
+      .intro figure {
+        grid-column: 1;
+        grid-row: 2;
+        border-radius: 18px;
+      }
+      .intro img {
+        aspect-ratio: 1.12;
+      }
+      .intro-name {
+        font-size: 9.55vw;
+      }
+      .intro h1 {
+        font-size: 6.4vw;
+        margin-top: 10px;
+      }
+      app-root>header .brand {
+        font-size: 16px;
+      }
+      .actions {
+        gap: 8px;
+      }
+      main {
+        background-size: 100% 160vw;
+      }
+      .page :is(#summary-part,#contact-part) {
+        padding: 24px 16px;
+      }
+    }
+    .page {
+      background: transparent;
+      --section-gap: 0px;
+    }
+    .actions :is(#download-pdf,a):hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px #17365418;
+      opacity: 1;
+    }
+    .resume-sections {
+      gap: 0;
+      padding: 0;
+    }
+    .page :is(.expertise,.resume-sections [id$="-part"]) {
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      padding: clamp(36px,4vw,62px) 0;
+      margin: 0;
+      border-top: 1px solid var(--line);
+    }
+    .page #summary-part {
+      border: 1px solid #e1e9f2;
+      border-radius: 22px;
+      background: #fff;
+      padding: clamp(22px,3vw,44px);
+      box-shadow: 0 10px 36px #1939570b;
+    }
+    .page .expertise {
+      border: none;
+    }
+    .page #contact-part {
+      background: #f3f7fb;
+      padding: clamp(22px,3vw,44px);
+      border: 0;
+      border-radius: 22px;
+      margin-bottom: 32px;
+    }
+  }
+}
+
+@media screen {
+  html.dark:not(.pdf-capture) body {
+    --canvas: #0a0d12;
+    --paper: #11161d;
+    --ink: #eef2f6;
+    --copy: #bdc7d3;
+    --line: #28333f;
+    --accent: #7dd3c0;
+    --accent-light: #a4e2d5;
+    font-family: Geist,Arial,sans-serif;
+    app-root>header {
+      background: #0a0d12eb;
+      color: #aab5c3;
+      border-bottom: 1px solid #222b36;
+    }
+    app-root>header nav,.page {
+      max-width: 1240px;
+    }
+    app-root>header nav {
+      border: 0;
+      height: 68px;
+    }
+    app-root>header :is(.brand,.nav-link) {
+      font: 500 clamp(12px,1.22vw,16px) Geist,Arial,sans-serif;
+      letter-spacing: -.01em;
+    }
+    app-root>header .brand {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .nav-link:is(.active,:hover),.nav-link.active::after {
+      color: var(--accent);
+    }
+    .nav-link::after {
+      background: var(--accent);
+    }
+    .language {
+      font: 500 13px 'Geist Mono',monospace;
+      color: var(--ink);
+      border-radius: 9px;
+    }
+    main {
+      padding-top: 68px;
+    }
+    .intro {
+      position: relative;
+      isolation: isolate;
+      grid-template-columns: 55% 39%;
+      padding: clamp(38px,4.5vw,72px) 0;
+    }
+    .intro:before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image: linear-gradient(#222b3680 1px,transparent 1px),linear-gradient(90deg,#222b3680 1px,transparent 1px);
+      background-size: 58px 58px;
+      mask-image: radial-gradient(ellipse 66% 80% at 25% 44%,black,transparent);
+    }
+    .intro figure {
+      grid-column: 2;
+      grid-row: 1;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .intro img {
+      aspect-ratio: 1/1.09;
+      object-position: 50% 24%;
+    }
+    .intro-name {
+      font: 600 min(7.5vw,102px)/.99 Geist,Arial,sans-serif;
+      letter-spacing: -.055em;
+      color: var(--ink);
+    }
+    .intro-name::after {
+      content: '.';
+      color: var(--accent);
+    }
+    .intro h1 {
+      font: 500 min(2.85vw,38px)/1.2 Geist,Arial,sans-serif;
+      letter-spacing: -.035em;
+      color: var(--accent);
+      margin-top: 26px;
+    }
+    .intro h1 small {
+      font: 400 clamp(16px,1.5vw,21px)/1.4 Geist,Arial,sans-serif;
+      color: #a2afbf;
+      margin-top: 8px;
+    }
+    .actions {
+      gap: 12px;
+    }
+    .actions :is(#download-pdf,a) {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 20px;
+      height: 48px;
+      font: 600 15px Geist,Arial,sans-serif;
+      border-radius: 12px;
+    }
+    #download-pdf {
+      background: var(--ink);
+      color: var(--canvas);
+    }
+    .actions a {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+    .actions a:hover {
+      border-color: var(--accent);
+    }
+    :is(.expertise,.resume-sections [id$="-part"]) {
+      background: var(--paper);
+      border: 1px solid #222b36;
+      box-shadow: none;
+      border-radius: 20px;
+    }
+    .page :is(.expertise h2,.reveal h2) {
+      font-family: Geist,Arial,sans-serif;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .timeline strong {
+      color: var(--ink);
+      font-family: Geist,Arial,sans-serif;
+      font-weight: 600;
+    }
+    .timeline .period {
+      font: 500 .9em 'Geist Mono',monospace;
+    }
+    .expertise li:before {
+      background: var(--accent);
+    }
+    .skill-item {
+      background: #19232c;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    @media (max-width:900px) {
+      .actions :is(#download-pdf,a) {
+        padding: 0 12px;
+        font-size: 14px;
+      }
+    }
+    @media (max-width:767px) {
+      .intro {
+        grid-template-columns: 100%;
+        padding: 32px 0;
+        gap: 26px;
+      }
+      .intro figure {
+        grid-column: 1;
+        grid-row: 2;
+      }
+      .intro img {
+        aspect-ratio: 1.2;
+      }
+      .intro-name {
+        font-size: 13.6vw;
+      }
+      .intro h1 {
+        font-size: 6.4vw;
+        margin-top: 18px;
+      }
+      app-root>header .brand {
+        font-size: 16px;
+      }
+      .actions {
+        gap: 8px;
+      }
+    }
+  }
+}
+
+@media screen {
+  html:not(.pdf-capture) body {
+    .timeline .period {
+      font: 500 .9em/1.5 "Geist Mono",monospace;
+      letter-spacing: -.03em;
+    }
+    .timeline .toggle {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      font: 400 21px/1 Arial;
+      color: var(--accent);
+      transition: background .2s,color .2s;
+    }
+    .timeline summary:hover .toggle,.timeline details[open] .toggle {
+      background: var(--accent);
+      color: var(--canvas);
+      border-color: transparent;
+    }
+    .timeline .job-title,.timeline small {
+      color: var(--copy);
+    }
+    .skill-item:hover {
+      background: var(--accent) !important;
+      color: var(--canvas);
+      box-shadow: none;
+    }
+    .intro-name {
+      text-wrap: balance;
+    }
+    @media (max-width:850px) {
+      .timeline .toggle {
+        width: 24px;
+        height: 24px;
+        font-size: 19px;
+      }
+    }
+  }
+}
+
+/* Navigation and utility controls */
+@media screen {
+  html:not(.pdf-capture) body {
+    --soft: #e6eff9;
+    --menu-ink: #173654;
+    --menu-text: #42556c;
+    --tool-bg: #f7f9fc;
+    --unit: 38px;
+  }
+  html.dark body {
+    --soft: #183632;
+    --menu-ink: #93e5d1;
+    --menu-text: #c1cedc;
+    --tool-bg: #151c26;
+  }
+  html:not(.pdf-capture) app-root>header nav {
+    white-space: nowrap;
+    .brand {
+      color: var(--ink);
+      font-weight: 700;
+    }
+    >div:first-child>div {
+      margin-left: 0;
+      gap: 7px;
+    }
+    >div:last-child {
+      margin: 0 auto;
+      gap: 3px;
+      position: relative;
+    }
+    .utilities {
+      gap: 7px;
+    }
+    :is(.language,button) {
+      color: var(--menu-ink);
+      background: var(--tool-bg);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      height: var(--unit);
+      margin: 0;
+      transition: background .2s,border-color .2s;
+      box-shadow: none;
+    }
+    button {
+      width: var(--unit);
+      padding: 0;
+      place-items: center;
+    }
+    button svg {
+      width: 18px;
+      height: 18px;
+      margin: auto;
+    }
+    .language {
+      padding: 0 6px;
+      font: 600 13px Inter,Arial,sans-serif;
+    }
+    :is(.language,button):hover {
+      border-color: var(--menu-ink);
+      background: var(--soft);
+      opacity: 1;
+      transform: none;
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 35px;
+      border-radius: 11px;
+      color: var(--menu-text);
+      font-weight: 500;
+      line-height: 1;
+      transition: background .22s,color .22s;
+      margin: 0;
+      padding: 0 clamp(8px,1vw,16px);
+    }
+    .nav-link:after {
+      display: none;
+    }
+  }
+  html:not(.pdf-capture) .mobile-drawer .nav-link-drawer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  html:not(.pdf-capture) app-root>header nav>div:last-child,html:not(.pdf-capture) aside nav {
+    background: var(--tool-bg);
+    border: 1px solid var(--line);
+    padding: 4px;
+    border-radius: 16px;
+    box-shadow: inset 0 1px 3px #162b4506;
+  }
+  html:not(.pdf-capture) app-root>header nav .nav-link:hover {
+    background: var(--soft);
+  }
+  html:not(.pdf-capture) app-root>header nav .nav-link.active,html:not(.pdf-capture) aside .drawer-active {
+    background: var(--menu-ink);
+    color: var(--canvas);
+    box-shadow: 0 2px 6px #0e223626;
+  }
+  @media (min-width:768px) and (max-width:1199px) {
+    html:not(.pdf-capture) app-root>header nav {
+      --unit: 32px;
+    }
+    html:not(.pdf-capture) app-root>header nav .nav-link {
+      padding: 0 .55vw;
+      font-size: clamp(12px,1.3vw,15px);
+      gap: 4px;
+    }
+    html:not(.pdf-capture) app-root>header nav .brand {
+      font-size: clamp(12px,1.3vw,15px);
+    }
+    html:not(.pdf-capture) app-root>header nav .utilities {
+      gap: 4px;
+    }
+  }
+  @media (min-width:768px) and (max-width:960px) {
+    html:not(.pdf-capture) app-root>header nav {
+      width: 96%;
+      --unit: 30px;
+    }
+    html:not(.pdf-capture) app-root>header nav .nav-link {
+      padding: 0 3px;
+      font-size: 11.5px;
+    }
+    html:not(.pdf-capture) app-root>header nav .language {
+      padding: 0 2px;
+      font-size: 12px;
+    }
+  }
+  @media (max-width:767px) {
+    html:not(.pdf-capture) app-root>header nav>div:first-child>div {
+      margin-left: auto;
+    }
+    html:not(.pdf-capture) .mobile-drawer>div:last-child {
+      flex-direction: column;
+      gap: 10px;
+      padding: 0;
+    }
+    html:not(.pdf-capture) .mobile-drawer>div:last-child button {
+      background: var(--tool-bg);
+      color: var(--menu-ink);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+    }
+  }
+}
+@media screen {
+  html:not(.pdf-capture) body app-root>header nav>div:last-child a.nav-link.active,
+ html:not(.pdf-capture) body aside nav a.drawer-active {
+    color: var(--canvas) !important;
+  }
+  html:not(.pdf-capture) body app-root>header nav select.language {
+    appearance: auto;
+    width: auto;
+    min-width: 52px;
+    padding-inline: 5px;
+  }
+}
+
+@media screen {
+html:not(.pdf-capture) .plus-control{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:var(--paper);color:var(--accent);border:1px solid var(--line);border-radius:10px;font:600 14px/1.3 Arial,sans-serif;min-height:40px;padding:8px 14px}
+html:not(.pdf-capture) .plus-control:hover{background:var(--accent);color:var(--canvas)}
+#experience-part>section{display:grid;grid-template-columns:1fr auto;align-items:center}
+html:not(.pdf-capture) #experience-part h2{margin:0}
+#experience-part .timeline{grid-column:1/-1;margin-top:30px}
+.expand-all:after{content:'+';font:400 20px/1 Arial}
+.expand-all[aria-expanded=true]:after{content:'−'}
+#contact-part li:has(.copy-mail){display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+html:not(.pdf-capture) .copy-mail{font-size:13px;padding:6px 10px;min-height:36px}
+.copy-mail:before{content:'';width:10px;height:12px;border:1.5px solid currentColor;border-radius:2px;box-shadow:-3px 3px 0 -1px var(--paper),-3px 3px currentColor;margin-left:3px}
+html:not(.pdf-capture) .to-top{position:fixed;right:16px;bottom:18px;z-index:35;border-radius:50%;width:44px;height:44px;padding:0;box-shadow:0 4px 18px #142b4720}
+html:not(.pdf-capture) .to-top[hidden]{display:none}
+html:not(.pdf-capture) :is(a,button,summary,select):focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+@media(max-width:600px){
+#experience-part>section{grid-template-columns:100%;gap:14px}
+.expand-all{justify-self:start}
+#experience-part .timeline{margin-top:8px}
+}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+}
+@media print{.plus-control{display:none!important}}
+.pdf-capture .plus-control{display:none!important}

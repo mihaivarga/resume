@@ -19,7 +19,7 @@ import { SkillGroup } from '../resume.data';
             <p class="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400 mt-2 mb-1">
               {{ group.category }}
             </p>
-            <ul class="flex flex-wrap -mb-1 font-bold leading-relaxed text-md -mr-1.6">
+            <ul class="flex flex-wrap -mb-1 font-bold leading-relaxed text-md">
               @for (skill of group.skills; track skill) {
                 <li
                   [class]="'skill-item ' + getCategoryClass(group.originalCategory ?? group.category) + ' p-1.5 mb-1 leading-relaxed text-white bg-gray-800 dark:bg-gray-600 mr-1.6 print:bg-white print:border-inset'"

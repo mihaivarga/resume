@@ -9,26 +9,18 @@ export function localizedResume(language: Language) {
   const sections = ['home', 'summary', 'skills', 'experience', 'education', 'contact'] as const;
   const navLinks = sections.map(key => ({ label: labels[key], anchor: key + '-part' }));
   const split = SUMMARY.body2.indexOf('Beyond writing');
+  const titleParts = PROFILE.title.split(/ (Developer) — /);
   if (language === 'en') {
     return {
       labels, navLinks, profile: PROFILE, summary: SUMMARY,
       approach: SUMMARY.body2.slice(0, split).trimEnd(), leadership: SUMMARY.body2.slice(split),
-      titleParts: PROFILE.title.split(/ (Developer) — /),
+      titleParts,
       competencies: SUMMARY.coreCompetencies.split(' · '),
       skillGroups: SKILL_GROUPS, experience: EXPERIENCE, education: EDUCATION, contact: CONTACT,
     };
   }
 
   const t = translations[language];
-  const lead = t.first + ' ' + t.second;
-  const titles: Record<string, string> = {
-    'Lead Full Stack Developer': lead,
-    'Full Stack Lead Developer': lead,
-    'Backend Developer': t.backend,
-    'Full Stack Developer': t.full,
-    'Lead Full Stack Developer & Technical Lead': t.combined,
-    'Full Stack Developer & Technical Lead': t.technical,
-  };
   const months = ['Sep', 'Feb', 'Mar', 'May', 'Present'];
   const skills: Record<string, string> = {
     'Databases & Data': t.data, 'Methodologies & Tools': t.tools,
@@ -38,10 +30,10 @@ export function localizedResume(language: Language) {
   return {
     labels, navLinks,
     profile: {
-      ...PROFILE, title: lead + ' — ' + t.contractor,
+      ...PROFILE,
       location: PROFILE.location.replace('Remote', t.remote).replace('Romania', t.country),
     },
-    titleParts: [t.first, t.second, t.contractor],
+    titleParts,
     summary: { ...SUMMARY, body: t.body, coreCompetencies: t.competencies },
     approach: t.approach, leadership: t.leadership,
     competencies: t.competencies.split(' · '),
@@ -51,7 +43,7 @@ export function localizedResume(language: Language) {
       skills: group.skills.map(skill => skills[skill] ?? skill),
     })),
     experience: EXPERIENCE.map((entry, index) => ({
-      ...entry, title: titles[entry.title] ?? entry.title,
+      ...entry,
       period: entry.period.replace(/Sep|Feb|Mar|May|Present/g, word => t.months[months.indexOf(word)]),
       duration: t.durations[index],
       bullets: t.bullets[entry.company as keyof typeof t.bullets] ?? entry.bullets,

@@ -1,5 +1,10 @@
 export const translations = {
   "en": {
+    "expand": "Expand all",
+    "collapse": "Collapse all",
+    "copy": "Copy email",
+    "copied": "Copied",
+    "top": "Back to top",
     "home": "Home",
     "summary": "Summary",
     "skills": "Skills",
@@ -21,6 +26,11 @@ export const translations = {
     "email": "Email"
   },
   "ro": {
+    "expand": "Extinde tot",
+    "collapse": "Restrânge tot",
+    "copy": "Copiază adresa",
+    "copied": "Adresă copiată",
+    "top": "Înapoi sus",
     "home": "Acasă",
     "summary": "Rezumat",
     "skills": "Abilități",
@@ -34,34 +44,27 @@ export const translations = {
     "menu": "Meniu",
     "open": "Deschide meniul",
     "close": "Închide meniul",
-    "download": "Descarcă CV-ul în PDF",
+    "download": "Descarcă CV-ul în format PDF",
     "generating": "Se generează PDF-ul…",
-    "core": "Competențe de bază",
+    "core": "Competențe cheie",
     "primary": "Tehnologii principale",
     "phone": "Telefon",
     "email": "E-mail",
-    "first": "Dezvoltator principal",
-    "second": "Full Stack",
-    "contractor": "Contractor independent",
     "remote": "La distanță",
     "country": "România",
     "competencies": "Arhitectură full-stack · Microservicii · Infrastructură cloud (AWS/Azure) · CI/CD și GitOps · Integrare Big Data · Integrări LLM/IA · Coordonarea echipelor și mentorat",
-    "data": "Baze de date și date",
+    "data": "Baze de date și gestionarea datelor",
     "tools": "Metodologii și instrumente",
-    "testing": "Testare automată",
-    "llm": "Integrări LLM",
+    "testing": "Testare automatizată",
+    "llm": "Integrarea modelelor lingvistice mari (LLM)",
     "degree": "Licență în științe",
-    "school": "Clasă de informatică",
+    "school": "Clasă cu profil informatic",
     "faculty": "Facultate",
     "specialty": "Informatică — Inginerie software",
     "languageLabel": "Limba de predare",
-    "course": "Program predat în limba engleză",
+    "course": "Program de studii în limba engleză",
     "focus": "Profil",
     "subject": "Informatică",
-    "full": "Dezvoltator full-stack",
-    "backend": "Dezvoltator backend",
-    "technical": "Dezvoltator full-stack și coordonator tehnic",
-    "combined": "Dezvoltator full-stack principal și coordonator tehnic",
     "months": [
       "sept.",
       "feb.",
@@ -81,8 +84,8 @@ export const translations = {
       "3 ani, normă parțială",
       "8,5 ani"
     ],
-    "body": "Sunt dezvoltator full-stack principal și coordonator tehnic, cu peste 15 ani de experiență în proiectarea arhitecturii, dezvoltarea și scalarea aplicațiilor web și a microserviciilor. Sunt specializat în ecosistemele moderne JavaScript/TypeScript (NodeJS, Angular, React) și în infrastructura cloud (AWS, Azure). Am coordonat proiecte complexe de la primele idei ale clienților până la lansarea în producție.",
-    "approach": "Pasionat dintotdeauna de tehnologie și freelancer de-a lungul carierei, privesc limbajele de programare ca pe niște instrumente. Mă adaptez rapid și trec cu ușurință de la un set de tehnologii la altul pentru a găsi cele mai bune soluții de arhitectură.",
+    "body": "Sunt Lead Full Stack Developer și Technical Lead, cu peste 15 ani de experiență în arhitectura, dezvoltarea și scalarea aplicațiilor web și a microserviciilor. Sunt specializat în ecosistemele moderne JavaScript/TypeScript (NodeJS, Angular, React) și în infrastructura cloud (AWS, Azure). Am coordonat proiecte complexe de la primele idei ale clienților până la lansarea în producție.",
+    "approach": "Sunt pasionat de tehnologie și lucrez ca freelancer de la începutul carierei. Pentru mine, limbajele de programare sunt instrumente. Mă adaptez rapid și trec cu ușurință de la un set de tehnologii la altul pentru a găsi cele mai bune soluții de arhitectură.",
     "leadership": "Pe lângă scrierea de cod clar și scalabil, mă pasionează coordonarea echipelor de dezvoltare. Punctele mele forte sunt gestionarea echipelor agile, mentoratul dezvoltatorilor juniori și transformarea cerințelor complexe de afaceri în soluții tehnice robuste. Am și experiență practică în integrarea modelelor lingvistice mari și a serviciilor de IA în aplicații aflate în producție.",
     "bullets": {
       "Henkel": [
@@ -105,7 +108,7 @@ export const translations = {
         "Am întreținut și extins sistemul de gestionare a conținutului existent, dezvoltat în PHP cu Laravel Nova."
       ],
       "WarnerBoothe": [
-        "Am coordonat 9 dezvoltatori care au construit o platformă personalizată de generare video și un CMS, cu API-uri backend în PHP și AWS Lambda.",
+        "Am coordonat o echipă de 9 persoane care a dezvoltat o platformă personalizată de generare video și un CMS, cu API-uri backend în PHP și AWS Lambda.",
         "Am supervizat dezvoltarea a două aplicații mobile native complementare pentru iOS și Android."
       ],
       "Aktan": [
@@ -115,7 +118,7 @@ export const translations = {
         "Am lucrat într-o echipă de 20 de persoane la o platformă de călătorii de afaceri cu servicii backend Java și Node.js și interfețe AngularJS / Angular."
       ],
       "CenterMetrics": [
-        "Am coordonat tehnic o echipă de 5 dezvoltatori, realizând în principal un CMS personalizat pentru servicii de închiriere a spațiilor de depozitare pentru un client din SUA."
+        "Am fost Technical Lead într-o echipă de 5 persoane. Proiectul principal a fost dezvoltarea unui CMS personalizat pentru platforma de închiriere a spațiilor de depozitare a unui client din SUA."
       ],
       "InsideOut Development": [
         "Am coordonat o echipă de 3 persoane din dezvoltare și QA, am administrat servere Linux și am asigurat întreținerea sistemelor de securitate.",
@@ -124,6 +127,11 @@ export const translations = {
     }
   },
   "de": {
+    "expand": "Alle aufklappen",
+    "collapse": "Alle zuklappen",
+    "copy": "E-Mail kopieren",
+    "copied": "Kopiert",
+    "top": "Nach oben",
     "home": "Start",
     "summary": "Profil",
     "skills": "Kenntnisse",
@@ -140,31 +148,24 @@ export const translations = {
     "download": "Lebenslauf als PDF",
     "generating": "PDF wird erstellt…",
     "core": "Kernkompetenzen",
-    "primary": "Haupttechnologien",
+    "primary": "Zentrale Technologien",
     "phone": "Telefon",
     "email": "E-Mail",
-    "first": "Leitender",
-    "second": "Full-Stack-Entwickler",
-    "contractor": "Freiberufler",
     "remote": "Remote",
     "country": "Rumänien",
     "competencies": "Full-Stack-Architektur · Microservices · Cloud-Infrastruktur (AWS/Azure) · CI/CD und GitOps · Big-Data-Integration · LLM-/KI-Integration · Teamleitung und Mentoring",
-    "data": "Datenbanken und Daten",
+    "data": "Datenbanken und Datenmanagement",
     "tools": "Methoden und Werkzeuge",
     "testing": "Automatisierte Tests",
     "llm": "LLM-Integration",
     "degree": "Bachelor of Science",
-    "school": "Informatikklasse",
+    "school": "Klasse mit Schwerpunkt Informatik",
     "faculty": "Fakultät",
-    "specialty": "Informatik — Softwareentwicklung",
-    "languageLabel": "Sprache",
-    "course": "Englischsprachiger Studiengang",
+    "specialty": "Informatik — Software Engineering",
+    "languageLabel": "Unterrichtssprache",
+    "course": "Englisch",
     "focus": "Schwerpunkt",
     "subject": "Informatik",
-    "full": "Full-Stack-Entwickler",
-    "backend": "Backend-Entwickler",
-    "technical": "Full-Stack-Entwickler und technischer Leiter",
-    "combined": "Leitender Full-Stack-Entwickler und technischer Leiter",
     "months": [
       "Sept.",
       "Feb.",
@@ -184,7 +185,7 @@ export const translations = {
       "3 Jahre, Teilzeit",
       "8,5 Jahre"
     ],
-    "body": "Als leitender Full-Stack-Entwickler und technischer Leiter habe ich mehr als 15 Jahre Erfahrung in Architektur, Entwicklung und Skalierung von Webanwendungen und Microservices. Meine Schwerpunkte sind moderne JavaScript-/TypeScript-Ökosysteme (NodeJS, Angular, React) und Cloud-Infrastruktur (AWS, Azure). Ich habe komplexe Projekte von der ersten Kundenidee bis zum erfolgreichen Produktivstart begleitet.",
+    "body": "Als Lead Full Stack Developer und Technical Lead habe ich mehr als 15 Jahre Erfahrung in Architektur, Entwicklung und Skalierung von Webanwendungen und Microservices. Meine Schwerpunkte sind moderne JavaScript-/TypeScript-Ökosysteme (NodeJS, Angular, React) und Cloud-Infrastruktur (AWS, Azure). Ich habe komplexe Projekte von der ersten Kundenidee bis zum erfolgreichen Produktivstart begleitet.",
     "approach": "Als langjähriger Technikenthusiast und Freiberufler betrachte ich Programmiersprachen als Werkzeuge. Ich passe mich schnell an und wechsle mühelos zwischen Technologien, um die besten Architekturlösungen zu finden.",
     "leadership": "Neben sauberem, skalierbarem Code begeistert mich die Führung von Entwicklungsteams. Meine Stärken sind die Leitung agiler Teams, das Mentoring von Nachwuchsentwicklern und die Umsetzung komplexer Geschäftsanforderungen in robuste technische Lösungen. Zudem habe ich praktische Erfahrung mit der Integration großer Sprachmodelle und KI-Dienste in produktive Anwendungen.",
     "bullets": {
@@ -192,7 +193,7 @@ export const translations = {
         "Ich leite die Frontend- und Backend-Entwicklung eines zwölfköpfigen Teams für eine interne Big-Data-Plattform. Sie vereint unterschiedliche Datenquellen in Databricks, sodass Mitarbeitende Daten je nach Rolle visualisieren und bearbeiten können."
       ],
       "AWIN Global": [
-        "In einem zehnköpfigen Team gehörte ich zur JavaScript-Expertengruppe und beriet und unterstützte andere Produktteams der Affiliate-Marketing-Plattform.",
+        "In einem zehnköpfigen Team war ich Teil der JavaScript-Expertengruppe. Wir berieten und unterstützten andere Produktteams der Affiliate-Marketing-Plattform.",
         "Ich realisierte komplexe Lösungen für Authentifizierung, Zahlungen und Planung und hielt die Abhängigkeiten aktuell."
       ],
       "FreewayCamper": [
@@ -208,7 +209,7 @@ export const translations = {
         "Ich wartete und erweiterte das bestehende PHP-CMS auf Basis von Laravel Nova."
       ],
       "WarnerBoothe": [
-        "Ich leitete neun Entwickler beim Aufbau einer maßgeschneiderten Plattform zur Videogenerierung und eines CMS mit Backend-APIs auf Basis von PHP und AWS Lambda.",
+        "Ich leitete ein neunköpfiges Team beim Aufbau einer maßgeschneiderten Plattform zur Videogenerierung und eines CMS mit Backend-APIs auf Basis von PHP und AWS Lambda.",
         "Ich betreute die Entwicklung zweier ergänzender nativer Apps für iOS und Android."
       ],
       "Aktan": [
@@ -218,7 +219,7 @@ export const translations = {
         "Ich arbeitete in einem zwanzigköpfigen Team an einer Geschäftsreiseplattform mit Java- und Node.js-Backends sowie AngularJS- und Angular-Frontends."
       ],
       "CenterMetrics": [
-        "Als technischer Leiter eines Teams mit fünf Entwicklern realisierte ich vor allem ein maßgeschneidertes CMS für einen US-Anbieter von Selbstlagerflächen."
+        "Als Technical Lead eines fünfköpfigen Teams entwickelte ich vor allem ein maßgeschneidertes CMS für die Selfstorage-Plattform eines US-Kunden."
       ],
       "InsideOut Development": [
         "Ich leitete ein dreiköpfiges Entwicklungs- und QA-Team, administrierte Linux-Server und betreute die Systemsicherheit.",
@@ -227,6 +228,11 @@ export const translations = {
     }
   },
   "fr": {
+    "expand": "Tout déplier",
+    "collapse": "Tout replier",
+    "copy": "Copier l’adresse",
+    "copied": "Adresse copiée",
+    "top": "Retour en haut",
     "home": "Accueil",
     "summary": "Profil",
     "skills": "Compétences",
@@ -246,13 +252,10 @@ export const translations = {
     "primary": "Technologies principales",
     "phone": "Téléphone",
     "email": "E-mail",
-    "first": "Développeur",
-    "second": "full stack principal",
-    "contractor": "Indépendant",
     "remote": "À distance",
     "country": "Roumanie",
     "competencies": "Architecture full stack · Microservices · Infrastructure cloud (AWS/Azure) · CI/CD et GitOps · Intégration de données massives · Intégration de LLM et d’IA · Encadrement et mentorat",
-    "data": "Bases de données et données",
+    "data": "Bases de données et gestion des données",
     "tools": "Méthodes et outils",
     "testing": "Tests automatisés",
     "llm": "Intégration de LLM",
@@ -260,14 +263,10 @@ export const translations = {
     "school": "Classe d’informatique",
     "faculty": "Faculté",
     "specialty": "Informatique — Génie logiciel",
-    "languageLabel": "Langue",
-    "course": "Cursus enseigné en anglais",
+    "languageLabel": "Langue d’enseignement",
+    "course": "Anglais",
     "focus": "Spécialité",
     "subject": "Informatique",
-    "full": "Développeur full stack",
-    "backend": "Développeur backend",
-    "technical": "Développeur full stack et responsable technique",
-    "combined": "Développeur full stack principal et responsable technique",
     "months": [
       "sept.",
       "févr.",
@@ -287,7 +286,7 @@ export const translations = {
       "3 ans, temps partiel",
       "8,5 ans"
     ],
-    "body": "Développeur full stack principal et responsable technique, j’ai plus de 15 ans d’expérience dans la conception, le développement et la montée en charge d’applications web et de microservices. Je suis spécialisé dans les écosystèmes JavaScript/TypeScript modernes (NodeJS, Angular, React) et les infrastructures cloud (AWS, Azure). J’ai mené à bien des projets complexes, de l’idée initiale du client à la mise en production.",
+    "body": "Lead Full Stack Developer et Technical Lead, j’ai plus de 15 ans d’expérience dans la conception, le développement et la montée en charge d’applications web et de microservices. Je suis spécialisé dans les écosystèmes JavaScript/TypeScript modernes (NodeJS, Angular, React) et les infrastructures cloud (AWS, Azure). J’ai mené à bien des projets complexes, de l’idée initiale du client à la mise en production.",
     "approach": "Passionné de technologie et indépendant tout au long de ma carrière, je considère les langages de programmation comme des outils. Je m’adapte rapidement et passe facilement d’un environnement technique à l’autre pour trouver les meilleures solutions d’architecture.",
     "leadership": "Outre l’écriture de code clair et évolutif, l’encadrement d’équipes techniques me passionne. Mes points forts sont la gestion d’équipes agiles, le mentorat des développeurs juniors et la traduction de besoins métier complexes en solutions techniques robustes. J’ai également intégré de grands modèles de langage et des services d’IA dans des applications en production.",
     "bullets": {
@@ -311,7 +310,7 @@ export const translations = {
         "J’ai maintenu et enrichi le CMS PHP existant basé sur Laravel Nova."
       ],
       "WarnerBoothe": [
-        "J’ai encadré 9 développeurs pour créer une plateforme sur mesure de génération de vidéos et un CMS avec des API backend en PHP et AWS Lambda.",
+        "J’ai encadré une équipe de 9 personnes chargée de créer une plateforme sur mesure de génération de vidéos et un CMS avec des API backend en PHP et AWS Lambda.",
         "J’ai supervisé le développement de deux applications mobiles natives complémentaires pour iOS et Android."
       ],
       "Aktan": [
@@ -321,15 +320,20 @@ export const translations = {
         "J’ai travaillé dans une équipe de 20 personnes sur une plateforme de voyages d’affaires avec des services backend Java et Node.js et des interfaces AngularJS / Angular."
       ],
       "CenterMetrics": [
-        "Responsable technique d’une équipe de 5 développeurs, j’ai principalement livré un CMS sur mesure pour un client américain du secteur du stockage en libre-service."
+        "En tant que Technical Lead d’une équipe de 5 personnes, j’ai principalement développé un CMS sur mesure pour la plateforme de location de box de stockage d’un client américain."
       ],
       "InsideOut Development": [
-        "J’ai dirigé une équipe de 3 personnes en développement et assurance qualité, administré des serveurs Linux et assuré la maintenance de la sécurité.",
+        "J’ai dirigé une équipe de 3 personnes chargée du développement et de l’assurance qualité. J’ai également administré les serveurs Linux et veillé à la sécurité des systèmes.",
         "J’ai développé des applications web internes et destinées aux clients avec diverses technologies et participé aux réunions de planification produit."
       ]
     }
   },
   "it": {
+    "expand": "Espandi tutto",
+    "collapse": "Comprimi tutto",
+    "copy": "Copia indirizzo",
+    "copied": "Copiato",
+    "top": "Torna su",
     "home": "Home",
     "summary": "Profilo",
     "skills": "Competenze",
@@ -349,28 +353,21 @@ export const translations = {
     "primary": "Tecnologie principali",
     "phone": "Telefono",
     "email": "E-mail",
-    "first": "Sviluppatore",
-    "second": "full stack lead",
-    "contractor": "Consulente indipendente",
     "remote": "Da remoto",
     "country": "Romania",
     "competencies": "Architettura full stack · Microservizi · Infrastruttura cloud (AWS/Azure) · CI/CD e GitOps · Integrazione di big data · Integrazioni LLM/IA · Gestione dei team e mentoring",
-    "data": "Database e dati",
+    "data": "Database e gestione dei dati",
     "tools": "Metodologie e strumenti",
     "testing": "Test automatizzati",
     "llm": "Integrazioni LLM",
     "degree": "Laurea scientifica",
-    "school": "Indirizzo informatico",
+    "school": "Classe a indirizzo informatico",
     "faculty": "Facoltà",
     "specialty": "Informatica — Ingegneria del software",
     "languageLabel": "Lingua di insegnamento",
-    "course": "Corso in inglese",
+    "course": "Inglese",
     "focus": "Indirizzo",
     "subject": "Informatica",
-    "full": "Sviluppatore full stack",
-    "backend": "Sviluppatore backend",
-    "technical": "Sviluppatore full stack e responsabile tecnico",
-    "combined": "Sviluppatore full stack lead e responsabile tecnico",
     "months": [
       "set",
       "feb",
@@ -390,7 +387,7 @@ export const translations = {
       "3 anni, part-time",
       "8,5 anni"
     ],
-    "body": "Sono uno sviluppatore full stack lead e responsabile tecnico con oltre 15 anni di esperienza nella progettazione, nello sviluppo e nella scalabilità di applicazioni web e microservizi. Sono specializzato negli ecosistemi moderni JavaScript/TypeScript (NodeJS, Angular, React) e nelle infrastrutture cloud (AWS, Azure). Ho seguito progetti complessi dall’idea iniziale del cliente fino alla messa in produzione.",
+    "body": "Sono Lead Full Stack Developer e Technical Lead. Da oltre 15 anni progetto e sviluppo applicazioni web e microservizi e ne curo la scalabilità. Sono specializzato negli ecosistemi moderni JavaScript/TypeScript (NodeJS, Angular, React) e nelle infrastrutture cloud (AWS, Azure). Ho seguito progetti complessi dall’idea iniziale del cliente fino alla messa in produzione.",
     "approach": "Da sempre appassionato di tecnologia e libero professionista, considero i linguaggi di programmazione semplici strumenti. Mi adatto rapidamente e passo con facilità da uno stack tecnologico all’altro per trovare le migliori soluzioni architetturali.",
     "leadership": "Oltre a scrivere codice pulito e scalabile, amo guidare i team di sviluppo. I miei punti di forza sono la gestione di team agili, il mentoring degli sviluppatori junior e la traduzione di requisiti aziendali complessi in soluzioni tecniche solide. Ho anche esperienza diretta nell’integrazione di LLM e servizi di IA in applicazioni in produzione.",
     "bullets": {
@@ -414,7 +411,7 @@ export const translations = {
         "Ho mantenuto ed esteso il sistema di gestione dei contenuti esistente, sviluppato in PHP con Laravel Nova."
       ],
       "WarnerBoothe": [
-        "Ho coordinato 9 sviluppatori nella creazione di una piattaforma personalizzata per la generazione di video e di un CMS, con API backend in PHP e AWS Lambda.",
+        "Ho coordinato un team di 9 persone nella creazione di una piattaforma personalizzata per la generazione di video e di un CMS, con API backend in PHP e AWS Lambda.",
         "Ho supervisionato lo sviluppo di due app mobili native complementari per iOS e Android."
       ],
       "Aktan": [
@@ -424,7 +421,7 @@ export const translations = {
         "Ho lavorato in un team di 20 persone a una piattaforma di viaggi aziendali con servizi backend Java e Node.js e interfacce AngularJS / Angular."
       ],
       "CenterMetrics": [
-        "Ho guidato sul piano tecnico un team di 5 sviluppatori, realizzando principalmente un CMS personalizzato per il noleggio di spazi di deposito per un cliente statunitense."
+        "Come Technical Lead di un team di 5 persone, mi sono occupato principalmente dello sviluppo di un CMS su misura per la piattaforma di affitto di spazi di deposito di un cliente statunitense."
       ],
       "InsideOut Development": [
         "Ho coordinato un team di 3 persone tra sviluppo e QA, amministrato server Linux e curato la manutenzione dei sistemi di sicurezza.",
@@ -433,6 +430,11 @@ export const translations = {
     }
   },
   "es": {
+    "expand": "Expandir todo",
+    "collapse": "Contraer todo",
+    "copy": "Copiar correo",
+    "copied": "Copiado",
+    "top": "Volver arriba",
     "home": "Inicio",
     "summary": "Perfil",
     "skills": "Habilidades",
@@ -452,28 +454,21 @@ export const translations = {
     "primary": "Tecnologías principales",
     "phone": "Teléfono",
     "email": "Correo electrónico",
-    "first": "Desarrollador",
-    "second": "full stack principal",
-    "contractor": "Profesional independiente",
     "remote": "En remoto",
     "country": "Rumanía",
-    "competencies": "Arquitectura full stack · Microservicios · Infraestructura en la nube (AWS/Azure) · CI/CD y GitOps · Integración de big data · Integraciones de LLM/IA · Liderazgo de equipos y mentoría",
-    "data": "Bases de datos y datos",
+    "competencies": "Arquitectura full stack · Microservicios · Infraestructura en la nube (AWS/Azure) · CI/CD y GitOps · Integración de big data · Integración de modelos de lenguaje y servicios de IA · Liderazgo de equipos y mentoría",
+    "data": "Bases de datos y gestión de datos",
     "tools": "Metodologías y herramientas",
     "testing": "Pruebas automatizadas",
     "llm": "Integraciones de LLM",
     "degree": "Grado en Ciencias",
-    "school": "Bachillerato de informática",
+    "school": "Clase con especialización en informática",
     "faculty": "Facultad",
     "specialty": "Informática — Ingeniería del software",
     "languageLabel": "Idioma de enseñanza",
-    "course": "Programa impartido en inglés",
+    "course": "Inglés",
     "focus": "Especialidad",
     "subject": "Informática",
-    "full": "Desarrollador full stack",
-    "backend": "Desarrollador backend",
-    "technical": "Desarrollador full stack y líder técnico",
-    "combined": "Desarrollador full stack principal y líder técnico",
     "months": [
       "sept.",
       "feb.",
@@ -493,9 +488,9 @@ export const translations = {
       "3 años, jornada parcial",
       "8,5 años"
     ],
-    "body": "Soy desarrollador full stack principal y líder técnico con más de 15 años de experiencia en arquitectura, desarrollo y escalado de aplicaciones web y microservicios. Me especializo en ecosistemas modernos de JavaScript/TypeScript (NodeJS, Angular, React) e infraestructura en la nube (AWS, Azure). He llevado proyectos complejos desde la idea inicial del cliente hasta su puesta en producción.",
+    "body": "Soy Lead Full Stack Developer y Technical Lead con más de 15 años de experiencia en arquitectura, desarrollo y escalado de aplicaciones web y microservicios. Me especializo en ecosistemas modernos de JavaScript/TypeScript (NodeJS, Angular, React) e infraestructura en la nube (AWS, Azure). He llevado proyectos complejos desde la idea inicial del cliente hasta su puesta en producción.",
     "approach": "Como profesional independiente y apasionado de la tecnología desde siempre, considero los lenguajes de programación simples herramientas. Me adapto rápidamente y paso con facilidad de un conjunto de tecnologías a otro para encontrar las mejores soluciones de arquitectura.",
-    "leadership": "Además de escribir código limpio y escalable, me apasiona dirigir equipos de desarrollo. Destaco en la gestión de equipos ágiles, la mentoría de desarrolladores júnior y la transformación de requisitos empresariales complejos en soluciones técnicas sólidas. También tengo experiencia práctica en la integración de LLM y servicios de IA en aplicaciones en producción.",
+    "leadership": "Además de escribir código limpio y escalable, me apasiona dirigir equipos de desarrollo. Destaco en la gestión de equipos ágiles, la mentoría de desarrolladores júniores y la transformación de requisitos empresariales complejos en soluciones técnicas sólidas. También tengo experiencia práctica en la integración de LLM y servicios de IA en aplicaciones en producción.",
     "bullets": {
       "Henkel": [
         "Dirijo el desarrollo frontend y backend en un equipo de 12 personas para una plataforma interna de big data que reúne diversas fuentes de datos en Databricks. Los empleados pueden visualizar y procesar datos según su función."
@@ -517,7 +512,7 @@ export const translations = {
         "Mantuve y amplié el sistema de gestión de contenidos existente, desarrollado en PHP con Laravel Nova."
       ],
       "WarnerBoothe": [
-        "Dirigí a 9 desarrolladores en la creación de una plataforma personalizada de generación de vídeo y un CMS, con API de backend en PHP y AWS Lambda.",
+        "Dirigí un equipo de 9 personas en la creación de una plataforma personalizada de generación de vídeo y un CMS, con API de backend en PHP y AWS Lambda.",
         "Supervisé el desarrollo de dos aplicaciones móviles nativas complementarias para iOS y Android."
       ],
       "Aktan": [
@@ -527,7 +522,7 @@ export const translations = {
         "Trabajé en un equipo de 20 personas en una plataforma de viajes de negocios con servicios de backend Java y Node.js e interfaces AngularJS / Angular."
       ],
       "CenterMetrics": [
-        "Lideré técnicamente un equipo de 5 desarrolladores, dedicado principalmente a crear un CMS personalizado para el alquiler de espacios de almacenamiento para un cliente estadounidense."
+        "Como Technical Lead de un equipo de 5 personas, me dediqué principalmente a desarrollar un CMS a medida para la plataforma de alquiler de espacios de almacenamiento de un cliente estadounidense."
       ],
       "InsideOut Development": [
         "Dirigí un equipo de 3 personas de desarrollo y control de calidad, administré servidores Linux y mantuve los sistemas de seguridad.",

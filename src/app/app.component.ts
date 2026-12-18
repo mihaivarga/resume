@@ -12,7 +12,6 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { fromEvent } from 'rxjs';
-import { ViewportScroller } from '@angular/common';
 import { inject as injectAnalytics } from '@vercel/analytics';
 import { injectSpeedInsights } from '@vercel/speed-insights';
 import { HeroComponent } from './components/hero.component';
@@ -22,7 +21,6 @@ import { ExperienceComponent } from './components/experience.component';
 import { EducationComponent } from './components/education.component';
 import { ContactComponent } from './components/contact.component';
 import { Language, languages, localizedResume } from './localization';
-import { PdfService } from './services/pdf.service';
 
 @Component({
   selector: 'app-root',
@@ -38,6 +36,11 @@ import { PdfService } from './services/pdf.service';
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
+  host: {
+    '(document:keydown.escape)': 'closeMenu()',
+    '(window:hashchange)': 'openFragment()',
+    '(window:resize)': 'onResize()',
+  },
 })
 export class AppComponent implements OnInit {
   readonly languages = languages;
@@ -54,6 +57,10 @@ export class AppComponent implements OnInit {
   get contact() { return this.resume().contact; }
   get navLinks() { return this.resume().navLinks; }
 
+  selectLanguage(value: Language): void {
+    if (languages.includes(value)) location.assign('/' + value + location.hash);
+  }
+
   changeLanguage(value: Language): void {
     if (!languages.includes(value)) return;
     this.language.set(value);
@@ -61,30 +68,33 @@ export class AppComponent implements OnInit {
     localStorage.setItem('language', value);
   }
 
-  readonly resumePage = viewChild.required<ElementRef<HTMLElement>>('resumePage');
 
   isDark       = signal(false);
   isMenuOpen   = signal(false);
   activeSection = signal<string>('home-part');
   scrollProgress = signal<number>(0);
+  showTop = signal(false);
   navScrolled  = signal<boolean>(false);
-  pdfBusy      = signal(false);
 
-  private readonly pdfService     = inject(PdfService);
-  private readonly scroller       = inject(ViewportScroller);
+  private readonly menuButton = viewChild.required<ElementRef<HTMLButtonElement>>('menuButton');
+  private readonly closeButton = viewChild.required<ElementRef<HTMLButtonElement>>('closeButton');
+  private selectedAtEnd?: string;
   private readonly destroyRef     = inject(DestroyRef);
 
   constructor() {
     afterNextRender(() => {
       this.initRevealObserver();
+      this.openFragment();
       this.updateActiveSection();
     });
   }
 
   ngOnInit(): void {
-    injectAnalytics();
-    injectSpeedInsights();
-    const saved = localStorage.getItem('language');
+    if (!['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+      injectAnalytics();
+      injectSpeedInsights();
+    }
+    const saved = location.pathname.split('/')[1] || localStorage.getItem('language');
     this.changeLanguage(languages.find(code => code === saved) ?? 'en');
     this.initDarkMode();
     this.initScrollListener();
@@ -96,35 +106,72 @@ export class AppComponent implements OnInit {
   }
 
   toggleMenu(): void {
-    this.isMenuOpen.update(v => !v);
+    if (this.isMenuOpen()) return this.closeMenu();
+    this.isMenuOpen.set(true);
+    requestAnimationFrame(() => {
+      if (this.isMenuOpen()) this.closeButton().nativeElement.focus({preventScroll: true});
+    });
+  }
+
+  keepMenuFocus(event: Event): void {
+    const menu = event.currentTarget as HTMLElement;
+    const controls = menu.querySelectorAll<HTMLElement>('button, a[href]');
+    const first = controls[0];
+    const last = controls[controls.length - 1];
+    const backwards = (event as KeyboardEvent).shiftKey;
+    if (event.target === (backwards ? first : last)) {
+      event.preventDefault();
+      (backwards ? last : first).focus();
+    }
+  }
+
+  closeMenu(): void {
+    if (!this.isMenuOpen()) return;
+    this.isMenuOpen.set(false);
+    this.menuButton().nativeElement.focus({preventScroll: true});
+  }
+
+  onResize(): void {
+    if (window.innerWidth >= 768) this.isMenuOpen.set(false);
+    this.updateActiveSection();
+  }
+
+  openFragment(): void {
+    const id = location.hash.slice(1);
+    if (this.navLinks.some(link => link.anchor === id)) this.goTo(id);
   }
 
   printPage(): void {
     window.print();
   }
 
-  async downloadCV(): Promise<void> {
-    if (this.pdfBusy()) return;
-    this.pdfBusy.set(true);
-    try {
-      const fileName = `${this.profile.name.replace(/\s+/g, '-')}-CV.pdf`;
-      await this.pdfService.download(this.resumePage().nativeElement, fileName);
-    } catch (err) {
-      console.error('PDF generation failed:', err);
-    } finally {
-      this.pdfBusy.set(false);
-    }
+  downloadCV(): void {
+    const link = document.createElement('a');
+    link.href = '/assets/cv-' + this.language() + '.pdf';
+    link.download = 'Mihai-Simion-Varga-CV-' + this.language().toUpperCase() + '.pdf';
+    link.click();
+  }
+
+  backToTop(): void {
+    window.scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    document.querySelector<HTMLElement>('.brand')?.focus({preventScroll: true});
   }
 
   goTo(section: string): void {
-    this.isMenuOpen.set(false);
-    if (section === 'home-part') {
-      this.scroller.scrollToPosition([0, 0]);
-      this.activeSection.set('home-part');
-      return;
+    this.closeMenu();
+    const target = document.getElementById(section);
+    if (!target) return;
+    // Layout offsets exclude the reveal animation's temporary translation.
+    let position = 0;
+    for (let el: HTMLElement | null = target; el; el = el.offsetParent as HTMLElement | null) {
+      position += el.offsetTop + (el.offsetParent?.clientTop ?? 0);
     }
-    this.scroller.setOffset([0, document.querySelector('app-root > header')?.clientHeight ?? 0]);
-    this.scroller.scrollToAnchor(section);
+    const header = document.querySelector('app-root > header')?.clientHeight ?? 0;
+    const top = position - header;
+    const limit = document.documentElement.scrollHeight - window.innerHeight;
+    this.selectedAtEnd = top >= limit - 2 ? section : undefined;
+    window.scrollTo({top: section === 'home-part' ? 0 : top, behavior: 'instant'});
+    this.activeSection.set(section);
   }
 
   // ── Private ───────────────────────────────────────────────
@@ -136,6 +183,7 @@ export class AppComponent implements OnInit {
         const scrollTop  = window.scrollY;
         const docHeight  = document.documentElement.scrollHeight - window.innerHeight;
         this.scrollProgress.set(docHeight > 0 ? (scrollTop / docHeight) * 100 : 0);
+        this.showTop.set(scrollTop >= 550);
         this.navScrolled.set(scrollTop > 50);
         this.updateActiveSection();
       });
@@ -161,7 +209,8 @@ export class AppComponent implements OnInit {
       }
     }
     const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-    this.activeSection.set(atEnd ? 'contact-part' : active);
+    if (!atEnd) this.selectedAtEnd = undefined;
+    this.activeSection.set(atEnd ? this.selectedAtEnd ?? 'contact-part' : active);
   }
 
   private initDarkMode(): void {

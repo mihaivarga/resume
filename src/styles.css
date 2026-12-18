@@ -102,12 +102,21 @@ body {
 
 /* ── Mobile slide-in drawer ─────────────────────────────────── */
 .mobile-drawer {
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
   transform: translateX(100%); /* hidden by default */
   transition: transform 0.3s ease;
 }
 
 .mobile-drawer.drawer-open {
   transform: translateX(0);
+}
+
+.mobile-drawer > * { flex-shrink: 0 }
+@media screen {
+  html:not(.pdf-capture) [id$="-part"] { scroll-margin-top: 72px }
 }
 
 .drawer-active {
